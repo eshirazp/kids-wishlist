@@ -30,7 +30,7 @@ Claims live in a Google Sheet. The website talks to a small Apps Script on that 
 5. Copy the web app URL. It ends in `/exec`.
 6. Open that URL while you are logged in. If Google asks you to authorize the script, allow it. You should see `{}` (or a file download of that JSON).
 7. In this repo, open **`src/config.ts`** and paste the URL into `CLAIMS_WEB_APP_URL`. Commit.
-8. On GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+8. On GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**. If a deploy already failed before Pages was turned on, open the Actions tab and re-run it, or push any small change to main.
 
 Until that URL is filled in, the site still shows the lists and a note that claims are not set up yet.
 
