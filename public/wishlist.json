@@ -17,17 +17,18 @@
       "id": "leon-batman-things",
       "title": "Batman things",
       "note": "Non-violent please"
-    },
-    { "id": "leon-checks", "title": "Checks made out to cash" }
+    }
   ],
   "marcus": [
-    { "id": "marcus-watch", "title": "Watch" }
+    { "id": "marcus-watch", "title": "Watch" },
+    { "id": "marcus-shoes", "title": "Shoes", "note": "Size 4C" }
   ],
   "both": [
     {
       "id": "both-ride-on-car",
       "title": "2-seater ride-on car",
       "note": "Fits both kids, parent remote control, long battery life"
-    }
+    },
+    { "id": "both-checks", "title": "Checks made out to cash" }
   ]
 }

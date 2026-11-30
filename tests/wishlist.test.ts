@@ -18,10 +18,10 @@ test("starter wishlist has the three gifts and no problems", () => {
       title: "Batman things",
       note: "Non-violent please",
     },
-    { id: "leon-checks", title: "Checks made out to cash" },
   ])
   assert.deepEqual(wishlist.sections.marcus, [
     { id: "marcus-watch", title: "Watch" },
+    { id: "marcus-shoes", title: "Shoes", note: "Size 4C" },
   ])
   assert.deepEqual(wishlist.sections.both, [
     {
@@ -29,6 +29,7 @@ test("starter wishlist has the three gifts and no problems", () => {
       title: "2-seater ride-on car",
       note: "Fits both kids, parent remote control, long battery life",
     },
+    { id: "both-checks", title: "Checks made out to cash" },
   ])
 })
 
