@@ -17,8 +17,8 @@ import {
   type ClaimsMap,
 } from "../src/lib/claims.ts"
 
-test("the committed claims URL is empty", () => {
-  assert.equal(claimsSetup(), "empty")
+test("the committed claims URL is a web app link", () => {
+  assert.equal(claimsSetup(), "ready")
 })
 
 test("classifyClaimsUrl accepts only http(s) links", () => {

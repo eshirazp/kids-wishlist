@@ -11,4 +11,5 @@
  *
  * Setup steps are in the README.
  */
-export const CLAIMS_WEB_APP_URL = ""
+export const CLAIMS_WEB_APP_URL =
+  "https://script.google.com/macros/s/AKfycbwKNoVT-AodCMTtR2hrLj3tXihUtAu0u6flAtfrAAqAbvZ-hK8NuYwrnhu0z-g-h3Yctw/exec"
