@@ -12,6 +12,13 @@ test("starter wishlist has the three gifts and no problems", () => {
   assert.deepEqual(wishlist.problems, [], wishlist.problems.join("\n"))
   assert.deepEqual(wishlist.sections.leon, [
     { id: "leon-watch", title: "Watch" },
+    { id: "leon-batmobile", title: "Batmobile" },
+    {
+      id: "leon-batman-things",
+      title: "Batman things",
+      note: "Non-violent please",
+    },
+    { id: "leon-checks", title: "Checks made out to cash" },
   ])
   assert.deepEqual(wishlist.sections.marcus, [
     { id: "marcus-watch", title: "Watch" },

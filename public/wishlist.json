@@ -11,7 +11,14 @@
     "Claims (who is buying what) are not stored in this file. They live in the family Google Sheet. The web app URL goes in src/config.ts. See the README."
   ],
   "leon": [
-    { "id": "leon-watch", "title": "Watch" }
+    { "id": "leon-watch", "title": "Watch" },
+    { "id": "leon-batmobile", "title": "Batmobile" },
+    {
+      "id": "leon-batman-things",
+      "title": "Batman things",
+      "note": "Non-violent please"
+    },
+    { "id": "leon-checks", "title": "Checks made out to cash" }
   ],
   "marcus": [
     { "id": "marcus-watch", "title": "Watch" }
