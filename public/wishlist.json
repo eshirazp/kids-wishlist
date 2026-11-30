@@ -1,0 +1,26 @@
+{
+  "_howto": [
+    "HOW TO EDIT THIS WISHLIST",
+    "This is the only file you change to add, edit, or remove gifts. On GitHub, open this file, click the pencil, edit, then click Commit changes. The website updates itself a minute or two later.",
+    "ADD an item: copy a whole { } block into leon, marcus, or both. Give it a new id that no other item uses, a title, and an optional note.",
+    "Example to copy: { \"id\": \"leon-books\", \"title\": \"Books\", \"note\": \"Picture books are perfect\" }",
+    "EDIT an item: change the title or the note. Leave the id as it is.",
+    "REMOVE an item: delete its whole { } block. Do not leave a comma after the last item in a list.",
+    "WARNING: every id must stay unique across this whole file. If you change an id, that gift's claim is dropped and it looks unclaimed.",
+    "Sections: leon, marcus, and both. On the site, both is labeled For both boys.",
+    "Claims (who is buying what) are not stored in this file. They live in the family Google Sheet. The web app URL goes in src/config.ts. See the README."
+  ],
+  "leon": [
+    { "id": "leon-watch", "title": "Watch" }
+  ],
+  "marcus": [
+    { "id": "marcus-watch", "title": "Watch" }
+  ],
+  "both": [
+    {
+      "id": "both-ride-on-car",
+      "title": "2-seater ride-on car",
+      "note": "Fits both kids, parent remote control, long battery life"
+    }
+  ]
+}
