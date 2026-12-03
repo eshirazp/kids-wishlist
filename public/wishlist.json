@@ -17,10 +17,23 @@
       "id": "leon-batman-things",
       "title": "Batman things",
       "note": "Non-violent please"
+    },
+    {
+      "id": "leon-clothes",
+      "title": "Clothes",
+      "note": "Shirts size 4-5, pants size 3"
+    },
+    { "id": "leon-shoes", "title": "Shoes", "note": "Size 9C-10C" },
+    {
+      "id": "leon-lakers",
+      "title": "Lakers jersey or shirt",
+      "note": "Shirt size 4-5"
     }
   ],
   "marcus": [
-    { "id": "marcus-shoes", "title": "Shoes", "note": "Size 4C" }
+    { "id": "marcus-shoes", "title": "Shoes", "note": "Size 4C" },
+    { "id": "marcus-clothes", "title": "Clothes", "note": "18 months" },
+    { "id": "marcus-rain-coat", "title": "Rain coat", "note": "18 months" }
   ],
   "both": [
     {
