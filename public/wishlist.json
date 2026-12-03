@@ -36,6 +36,7 @@
     { "id": "marcus-shoes", "title": "Shoes", "note": "Size 4C" },
     { "id": "marcus-clothes", "title": "Clothes", "note": "18 months" },
     { "id": "marcus-rain-coat", "title": "Rain coat", "note": "18 months" }
+    { "id": "marcus-bath-toys", "title": "Bath toys" }
   ],
   "both": [
     {
