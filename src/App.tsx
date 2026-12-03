@@ -141,7 +141,7 @@ export default function App() {
   const intro =
     claimsState.status === "off"
       ? "A few ideas for Leon, Marcus, and both of them."
-      : "Pick a name, then tap I'll get this if you'd like to buy that gift."
+      : "You dont have to get anything on here, but if you want to know what the kids want"
 
   return (
     <>
