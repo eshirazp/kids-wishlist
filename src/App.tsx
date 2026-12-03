@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import { ClaimDialog, type PendingClaim } from "@/components/ClaimDialog.tsx"
+import { advanceEggSequence } from "@/lib/easterEgg.ts"
 import { Lights } from "@/components/HolidayDecor.tsx"
 import { ItemCard } from "@/components/ItemCard.tsx"
 import { Button } from "@/components/ui/button"
@@ -61,7 +62,21 @@ export default function App() {
   const [claimsState, setClaimsState] =
     useState<ClaimsState>(initialClaimsState)
   const [pending, setPending] = useState<PendingClaim | null>(null)
+  const [eggOn, setEggOn] = useState(false)
   const claimsRequest = useRef(0)
+  const eggProgress = useRef(0)
+
+  function noteEggClick(id: SectionId) {
+    const step = advanceEggSequence(eggProgress.current, id)
+    eggProgress.current = step.progress
+    if (step.triggered) setEggOn(true)
+  }
+
+  useEffect(() => {
+    if (!eggOn) return
+    const timer = window.setTimeout(() => setEggOn(false), 10_000)
+    return () => window.clearTimeout(timer)
+  }, [eggOn])
 
   useEffect(() => {
     const onHashChange = () => {
@@ -138,10 +153,6 @@ export default function App() {
 
   const claimsReady =
     claimsState.status === "ready" || claimsState.status === "error"
-  const intro =
-    claimsState.status === "off"
-      ? "A few ideas for Leon, Marcus, and both of them."
-      : "You dont have to get anything on here, but if you want to know what the kids want"
 
   return (
     <>
@@ -154,7 +165,11 @@ export default function App() {
           <h1 className="mt-2 font-heading text-4xl leading-tight font-semibold text-balance">
             Leon & Marcus's Wishlist
           </h1>
-          <p className="mt-3 text-lg leading-relaxed">{intro}</p>
+          <p className="mt-3 text-lg leading-relaxed">
+            <span className="font-semibold">No links!</span> This is just a
+            general idea of what the kids want. You don't have to get these —
+            this is what they asked for.
+          </p>
         </header>
 
         {claimsState.message ? (
@@ -225,7 +240,10 @@ export default function App() {
                   <TabsTrigger
                     key={entry.id}
                     value={entry.id}
-                    onClick={() => chooseSection(entry.id)}
+                    onClick={() => {
+                      noteEggClick(entry.id)
+                      chooseSection(entry.id)
+                    }}
                   >
                     {entry.label}
                   </TabsTrigger>
@@ -279,6 +297,21 @@ export default function App() {
           Thank you for thinking of the boys.
         </footer>
       </main>
+      {eggOn ? (
+        <div
+          className="fixed inset-0 z-[80] flex flex-col bg-black"
+          role="alert"
+        >
+          <img
+            src={`${import.meta.env.BASE_URL}easter-egg.jpg`}
+            alt=""
+            className="min-h-0 w-full flex-1 object-contain"
+          />
+          <p className="px-4 py-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-center text-4xl leading-tight font-bold text-white">
+            STOP IT AND JUST CHOOSE!!
+          </p>
+        </div>
+      ) : null}
       {pending ? (
         <ClaimDialog
           key={`${pending.mode}:${pending.item.id}`}
