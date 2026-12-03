@@ -41,6 +41,6 @@
       "title": "2-seater ride-on car",
       "note": "Fits both kids, parent remote control, long battery life"
     },
-    { "id": "both-checks", "title": "Checks made out to cash" }
+    { "id": "both-checks", "title": "Checks made out to cash", "note": "Or checks made payable to Elush Shirazpour" }
   ]
 }
