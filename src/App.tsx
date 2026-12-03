@@ -13,6 +13,7 @@ import {
 import {
   loadWishlist,
   SECTIONS,
+  sectionFromHash,
   type ParsedWishlist,
   type SectionId,
   type WishlistItem,
@@ -29,6 +30,13 @@ type ClaimsState = {
   claims: ClaimsMap
 }
 
+function writeTabHash(next: SectionId) {
+  const url = new URL(window.location.href)
+  url.hash = next
+  if (url.hash === window.location.hash) return
+  history.pushState(null, "", url)
+}
+
 function initialClaimsState(): ClaimsState {
   const setup = claimsSetup()
   if (setup === "ready") {
@@ -38,7 +46,14 @@ function initialClaimsState(): ClaimsState {
 }
 
 export default function App() {
-  const [section, setSection] = useState<SectionId>("leon")
+  const [section, setSection] = useState<SectionId>(
+    () => sectionFromHash(window.location.hash) ?? "leon"
+  )
+
+  function chooseSection(next: SectionId) {
+    setSection(next)
+    writeTabHash(next)
+  }
   const [wishlistState, setWishlistState] = useState<WishlistState>({
     status: "loading",
   })
@@ -47,6 +62,14 @@ export default function App() {
     useState<ClaimsState>(initialClaimsState)
   const [pending, setPending] = useState<PendingClaim | null>(null)
   const claimsRequest = useRef(0)
+
+  useEffect(() => {
+    const onHashChange = () => {
+      setSection(sectionFromHash(window.location.hash) ?? "leon")
+    }
+    window.addEventListener("hashchange", onHashChange)
+    return () => window.removeEventListener("hashchange", onHashChange)
+  }, [])
 
   useEffect(() => {
     let cancelled = false
@@ -195,11 +218,15 @@ export default function App() {
             ) : null}
             <Tabs
               value={section}
-              onValueChange={(value) => setSection(value as SectionId)}
+              onValueChange={(value) => chooseSection(value as SectionId)}
             >
               <TabsList aria-label="Whose list">
                 {SECTIONS.map((entry) => (
-                  <TabsTrigger key={entry.id} value={entry.id}>
+                  <TabsTrigger
+                    key={entry.id}
+                    value={entry.id}
+                    onClick={() => chooseSection(entry.id)}
+                  >
                     {entry.label}
                   </TabsTrigger>
                 ))}

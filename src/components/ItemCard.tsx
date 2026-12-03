@@ -37,9 +37,19 @@ export function ItemCard({
           </CardDescription>
         ) : null}
       </CardHeader>
-      {claimsMode === "off" ? null : (
-        <CardContent>
-          {claimsMode === "loading" ? (
+      {item.link || claimsMode !== "off" ? (
+        <CardContent className="grid gap-3">
+          {item.link ? (
+            <a
+              href={item.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex min-h-14 items-center justify-center rounded-2xl border border-border bg-background px-4 py-3 text-center text-lg font-semibold break-all text-primary underline decoration-2 underline-offset-4"
+            >
+              {item.link}
+            </a>
+          ) : null}
+          {claimsMode === "off" ? null : claimsMode === "loading" ? (
             <p className="text-base text-muted-foreground" role="status">
               Checking who is getting this…
             </p>
@@ -67,7 +77,7 @@ export function ItemCard({
             </Button>
           )}
         </CardContent>
-      )}
+      ) : null}
     </Card>
   )
 }

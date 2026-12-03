@@ -10,6 +10,7 @@ export type WishlistItem = {
   id: string
   title: string
   note?: string
+  link?: string
 }
 
 export type ParsedWishlist = {
@@ -18,6 +19,19 @@ export type ParsedWishlist = {
 }
 
 const SECTION_IDS = new Set<string>(SECTIONS.map((section) => section.id))
+
+/** Reads #leon, #marcus, or #both. Anything else means the page default. */
+export function sectionFromHash(hash: string): SectionId | null {
+  let raw = hash.replace(/^#/, "").trim()
+  try {
+    raw = decodeURIComponent(raw)
+  } catch {
+    return null
+  }
+  const id = raw.toLowerCase()
+  if (SECTION_IDS.has(id)) return id as SectionId
+  return null
+}
 
 export function parseWishlist(data: unknown): ParsedWishlist {
   const problems: string[] = []
@@ -80,6 +94,33 @@ export function parseWishlist(data: unknown): ParsedWishlist {
         if (trimmed) note = trimmed
       }
 
+      let link: string | undefined
+      if (item.link !== undefined) {
+        if (typeof item.link !== "string") {
+          problems.push(`${place} has a link that isn't text.`)
+          return
+        }
+        const trimmed = item.link.trim()
+        if (trimmed) {
+          let url: URL
+          try {
+            url = new URL(trimmed)
+          } catch {
+            problems.push(
+              `${place} has a link that isn't a web address. Use a short https link.`
+            )
+            return
+          }
+          if (url.protocol !== "https:" && url.protocol !== "http:") {
+            problems.push(
+              `${place} has a link that needs to start with https://.`
+            )
+            return
+          }
+          link = trimmed
+        }
+      }
+
       const previous = seen.get(id)
       if (previous) {
         problems.push(
@@ -89,7 +130,10 @@ export function parseWishlist(data: unknown): ParsedWishlist {
         seen.set(id, section.label)
       }
 
-      sections[section.id].push(note ? { id, title, note } : { id, title })
+      const parsed: WishlistItem = { id, title }
+      if (note) parsed.note = note
+      if (link) parsed.link = link
+      sections[section.id].push(parsed)
     })
   }
 

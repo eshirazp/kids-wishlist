@@ -2,9 +2,11 @@
   "_howto": [
     "HOW TO EDIT THIS WISHLIST",
     "This is the only file you change to add, edit, or remove gifts. On GitHub, open this file, click the pencil, edit, then click Commit changes. The website updates itself a minute or two later.",
-    "ADD an item: copy a whole { } block into leon, marcus, or both. Give it a new id that no other item uses, a title, and an optional note.",
-    "Example to copy: { \"id\": \"leon-books\", \"title\": \"Books\", \"note\": \"Picture books are perfect\" }",
-    "EDIT an item: change the title or the note. Leave the id as it is.",
+    "ADD an item: copy a whole { } block into leon, marcus, or both. Give it a new id that no other item uses, a title, an optional note, and an optional link.",
+    "Example to copy: { \"id\": \"leon-books\", \"title\": \"Books\", \"note\": \"Picture books are perfect\", \"link\": \"https://www.amazon.com/dp/EXAMPLE\" }",
+    "A link is optional. Use a short https address, not a long one. The site shows that address as a big button.",
+    "EDIT an item: change the title, the note, or the link. Leave the id as it is.",
+    "REMOVE a link: delete the \"link\" line from that item. The gift stays.",
     "REMOVE an item: delete its whole { } block. Do not leave a comma after the last item in a list.",
     "WARNING: every id must stay unique across this whole file. If you change an id, that gift's claim is dropped and it looks unclaimed.",
     "Sections: leon, marcus, and both. On the site, both is labeled For both boys.",
@@ -39,8 +41,13 @@
     {
       "id": "both-ride-on-car",
       "title": "2-seater ride-on car",
-      "note": "Fits both kids, parent remote control, long battery life"
+      "note": "Fits both kids, parent remote control, long battery life",
+      "link": "https://www.amazon.com/dp/B0GF7VGM1M"
     },
-    { "id": "both-checks", "title": "Checks made out to cash", "note": "Or checks made payable to Elush Shirazpour" }
+    {
+      "id": "both-checks",
+      "title": "Checks made out to cash",
+      "note": "Or checks made payable to Elush Shirazpour"
+    }
   ]
 }
