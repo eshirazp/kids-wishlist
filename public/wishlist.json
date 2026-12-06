@@ -30,6 +30,12 @@
       "id": "leon-lakers",
       "title": "Lakers jersey or shirt",
       "note": "Shirt size 4-5"
+    },
+    {
+      "id": "leon-kiwico",
+      "title": "KiwiCo Koala Crate subscription",
+      "note": "Or single box",
+      "link": "https://www.kiwico.com/koala"
     }
   ],
   "marcus": [
@@ -37,7 +43,13 @@
     { "id": "marcus-clothes", "title": "Clothes", "note": "18 months" },
     { "id": "marcus-rain-coat", "title": "Rain coat", "note": "18 months" },
     { "id": "marcus-bath-toys", "title": "Bath toys" },
-    { "id": "marcus-remote-teether", "title": "Teethers shaped like remote controls" }
+    { "id": "marcus-remote-teether", "title": "Teethers shaped like remote controls" },
+    {
+      "id": "marcus-kiwico",
+      "title": "KiwiCo Panda Crate subscription",
+      "note": "Or single box",
+      "link": "https://www.kiwico.com/panda"
+    }
   ],
   "both": [
     {
