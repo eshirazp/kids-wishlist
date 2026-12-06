@@ -4,7 +4,15 @@ export const SECTIONS = [
   { id: "both", label: "For both boys" },
 ] as const
 
+export const DO_NOT_BUY_TAB = {
+  id: "do-not-buy",
+  label: "Do not buy",
+} as const
+
+export const TABS = [...SECTIONS, DO_NOT_BUY_TAB] as const
+
 export type SectionId = (typeof SECTIONS)[number]["id"]
+export type TabId = (typeof TABS)[number]["id"]
 
 export type WishlistItem = {
   id: string
@@ -15,13 +23,15 @@ export type WishlistItem = {
 
 export type ParsedWishlist = {
   sections: Record<SectionId, WishlistItem[]>
+  doNotBuy: string[]
   problems: string[]
 }
 
 const SECTION_IDS = new Set<string>(SECTIONS.map((section) => section.id))
+const TAB_IDS = new Set<string>(TABS.map((tab) => tab.id))
 
-/** Reads #leon, #marcus, or #both. Anything else means the page default. */
-export function sectionFromHash(hash: string): SectionId | null {
+/** Reads #leon, #marcus, #both, or #do-not-buy. Anything else means the page default. */
+export function sectionFromHash(hash: string): TabId | null {
   let raw = hash.replace(/^#/, "").trim()
   try {
     raw = decodeURIComponent(raw)
@@ -29,8 +39,19 @@ export function sectionFromHash(hash: string): SectionId | null {
     return null
   }
   const id = raw.toLowerCase()
-  if (SECTION_IDS.has(id)) return id as SectionId
+  if (TAB_IDS.has(id)) return id as TabId
   return null
+}
+
+/** Short addresses stay as written. A long address becomes a short button label. */
+export function linkLabel(link: string): string {
+  if (link.length <= 48) return link
+  try {
+    const host = new URL(link).hostname.replace(/^www\./, "")
+    return `See it on ${host}`
+  } catch {
+    return "Open this link"
+  }
 }
 
 export function parseWishlist(data: unknown): ParsedWishlist {
@@ -44,6 +65,7 @@ export function parseWishlist(data: unknown): ParsedWishlist {
   if (!data || typeof data !== "object" || Array.isArray(data)) {
     return {
       sections,
+      doNotBuy: [],
       problems: ["The wishlist file needs to be a list of gifts."],
     }
   }
@@ -52,11 +74,15 @@ export function parseWishlist(data: unknown): ParsedWishlist {
   const seen = new Map<string, string>()
 
   for (const key of Object.keys(record)) {
-    if (key.startsWith("_") || SECTION_IDS.has(key)) continue
+    if (key.startsWith("_") || SECTION_IDS.has(key) || key === "doNotBuy") {
+      continue
+    }
     problems.push(
-      `"${key}" isn't a section the site shows. Use leon, marcus, or both.`
+      `"${key}" isn't a section the site shows. Use leon, marcus, both, or doNotBuy.`
     )
   }
+
+  const doNotBuy = parseDoNotBuy(record.doNotBuy, problems)
 
   for (const section of SECTIONS) {
     const raw = record[section.id]
@@ -137,7 +163,26 @@ export function parseWishlist(data: unknown): ParsedWishlist {
     })
   }
 
-  return { sections, problems }
+  return { sections, doNotBuy, problems }
+}
+
+function parseDoNotBuy(raw: unknown, problems: string[]): string[] {
+  if (raw === undefined) return []
+  if (!Array.isArray(raw)) {
+    problems.push('The "doNotBuy" list needs to be a list of names.')
+    return []
+  }
+  const names: string[] = []
+  raw.forEach((entry, index) => {
+    if (typeof entry !== "string" || !entry.trim()) {
+      problems.push(
+        `Do not buy, item ${index + 1} needs to be words, like "Cars".`
+      )
+      return
+    }
+    names.push(entry.trim())
+  })
+  return names
 }
 
 export async function loadWishlist(): Promise<

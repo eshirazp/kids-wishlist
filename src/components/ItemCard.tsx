@@ -6,7 +6,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import type { WishlistItem } from "@/lib/wishlist.ts"
+import { linkLabel, type WishlistItem } from "@/lib/wishlist.ts"
 
 type ItemCardProps = {
   item: WishlistItem
@@ -46,7 +46,7 @@ export function ItemCard({
               rel="noopener noreferrer"
               className="flex min-h-14 items-center justify-center rounded-2xl border border-border bg-background px-4 py-3 text-center text-lg font-semibold break-all text-primary underline decoration-2 underline-offset-4"
             >
-              {item.link}
+              {linkLabel(item.link)}
             </a>
           ) : null}
           {claimsMode === "off" ? null : claimsMode === "loading" ? (

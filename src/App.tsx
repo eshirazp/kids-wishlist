@@ -4,6 +4,7 @@ import { advanceEggSequence } from "@/lib/easterEgg.ts"
 import { Lights } from "@/components/HolidayDecor.tsx"
 import { ItemCard } from "@/components/ItemCard.tsx"
 import { Button } from "@/components/ui/button"
+import { Ban } from "lucide-react"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import {
   claimsSetup,
@@ -14,9 +15,11 @@ import {
 import {
   loadWishlist,
   SECTIONS,
+  TABS,
   sectionFromHash,
   type ParsedWishlist,
   type SectionId,
+  type TabId,
   type WishlistItem,
 } from "@/lib/wishlist.ts"
 
@@ -31,7 +34,7 @@ type ClaimsState = {
   claims: ClaimsMap
 }
 
-function writeTabHash(next: SectionId) {
+function writeTabHash(next: TabId) {
   const url = new URL(window.location.href)
   url.hash = next
   if (url.hash === window.location.hash) return
@@ -47,11 +50,11 @@ function initialClaimsState(): ClaimsState {
 }
 
 export default function App() {
-  const [section, setSection] = useState<SectionId>(
+  const [section, setSection] = useState<TabId>(
     () => sectionFromHash(window.location.hash) ?? "leon"
   )
 
-  function chooseSection(next: SectionId) {
+  function chooseSection(next: TabId) {
     setSection(next)
     writeTabHash(next)
   }
@@ -233,18 +236,26 @@ export default function App() {
             ) : null}
             <Tabs
               value={section}
-              onValueChange={(value) => chooseSection(value as SectionId)}
+              onValueChange={(value) => chooseSection(value as TabId)}
             >
               <TabsList aria-label="Whose list">
-                {SECTIONS.map((entry) => (
+                {TABS.map((entry) => (
                   <TabsTrigger
                     key={entry.id}
                     value={entry.id}
+                    className={
+                      entry.id === "do-not-buy"
+                        ? "border-destructive/50 text-destructive data-active:border-destructive data-active:bg-destructive/15 data-active:text-destructive"
+                        : undefined
+                    }
                     onClick={() => {
-                      noteEggClick(entry.id)
+                      if (entry.id !== "do-not-buy") noteEggClick(entry.id)
                       chooseSection(entry.id)
                     }}
                   >
+                    {entry.id === "do-not-buy" ? (
+                      <Ban className="size-5" aria-hidden />
+                    ) : null}
                     {entry.label}
                   </TabsTrigger>
                 ))}
@@ -289,6 +300,35 @@ export default function App() {
                   </TabsContent>
                 )
               })}
+              <TabsContent value="do-not-buy" className="grid gap-4">
+                <h2 className="font-heading text-2xl font-semibold text-destructive">
+                  Do not buy
+                </h2>
+                <p className="text-lg leading-relaxed">
+                  Please skip these. The boys already have them, or we don't
+                  want them.
+                </p>
+                {wishlistState.wishlist.doNotBuy.length === 0 ? (
+                  <p className="rounded-2xl border border-dashed border-destructive/40 bg-card px-4 py-6 text-center text-lg">
+                    Nothing listed here yet.
+                  </p>
+                ) : (
+                  <ul className="grid gap-3">
+                    {wishlistState.wishlist.doNotBuy.map((name) => (
+                      <li
+                        key={name}
+                        className="flex items-center gap-3 rounded-2xl border border-destructive/40 bg-card px-4 py-4 text-xl font-semibold"
+                      >
+                        <Ban
+                          className="size-7 shrink-0 text-destructive"
+                          aria-hidden
+                        />
+                        {name}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </TabsContent>
             </Tabs>
           </>
         ) : null}

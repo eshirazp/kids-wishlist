@@ -17,6 +17,8 @@ The site rebuilds on its own. Give it a minute or two, then refresh. You do not 
 
 Keep every `id` unique. If you change an id, that gift's claim is dropped and it looks unclaimed.
 
+The **Do not buy** tab is the `doNotBuy` list in that same file. Each entry is just a name, like `"Cars"`. Add, edit, or remove a name there. Those lines have no claim button. The tab's address is `#do-not-buy`.
+
 ## One-time setup for claims
 
 Claims live in a Google Sheet. The website talks to a small Apps Script on that sheet. There is no database and no login.
