@@ -29,7 +29,7 @@
     {
       "id": "leon-clothes",
       "title": "Clothes",
-      "note": "Shirts size 4-5, pants size 3"
+      "note": "Shirts size 4-5, pants size 3. They love Lacoste for the crocodile logo, but any brand is great!"
     },
     { "id": "leon-shoes", "title": "Shoes", "note": "Size 9C-10C" },
     {
@@ -46,7 +46,7 @@
   ],
   "marcus": [
     { "id": "marcus-shoes", "title": "Shoes", "note": "Size 4C (Nike) or 3C (Converse)" },
-    { "id": "marcus-clothes", "title": "Clothes", "note": "18 months" },
+    { "id": "marcus-clothes", "title": "Clothes", "note": "18 months. They love Lacoste for the crocodile logo, but any brand is great!" },
     { "id": "marcus-rain-coat", "title": "Rain coat", "note": "18 months" },
     { "id": "marcus-bath-toys", "title": "Bath toys" },
     {
