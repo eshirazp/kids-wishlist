@@ -11,6 +11,7 @@
     "WARNING: every id must stay unique across this whole file. If you change an id, that gift's claim is dropped and it looks unclaimed.",
     "Sections: leon, marcus, and both. On the site, both is labeled For both boys.",
     "DO NOT BUY: \"doNotBuy\" is a list of names only, like \"Cars\". It shows on the Do not buy tab. There is no claim button. Add a name in quotes, change the words, or delete a line.",
+    "The both-checks gift (Checks made out to cash) is always shown last on For both boys, even if it is not last in this file.",
     "Claims (who is buying what) are not stored in this file. They live in the family Google Sheet. The web app URL goes in src/config.ts. See the README."
   ],
   "leon": [
@@ -67,15 +68,15 @@
       "link": "https://a.co/d/0djsH5pe"
     },
     {
-      "id": "both-checks",
-      "title": "Checks made out to cash",
-      "note": "Or checks made payable to Elush Shirazpour"
-    },
-    {
       "id": "both-rug",
       "title": "Ruggable About Town Green Tufted Rug",
       "note": "8x10 size. Final sale, so please claim it here if you buy it.",
       "link": "https://ruggable.com/products/about-town-green-tufted-rug?system=rug-cvr&size=8x10"
+    },
+    {
+      "id": "both-checks",
+      "title": "Checks made out to cash",
+      "note": "Or checks made payable to Elush Shirazpour"
     }
   ],
   "doNotBuy": ["Cars", "Car ramps", "Furniture", "Violent toys or swords"]

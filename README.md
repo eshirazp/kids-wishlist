@@ -19,6 +19,8 @@ Keep every `id` unique. If you change an id, that gift's claim is dropped and it
 
 The **Do not buy** tab is the `doNotBuy` list in that same file. Each entry is just a name, like `"Cars"`. Add, edit, or remove a name there. Those lines have no claim button. The tab's address is `#do-not-buy`.
 
+The checks gift (`both-checks`) is always shown last on For both boys, even if it is not last in the file.
+
 ## One-time setup for claims
 
 Claims live in a Google Sheet. The website talks to a small Apps Script on that sheet. There is no database and no login.

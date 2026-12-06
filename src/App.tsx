@@ -17,6 +17,7 @@ import {
   SECTIONS,
   TABS,
   sectionFromHash,
+  withChecksLast,
   type ParsedWishlist,
   type SectionId,
   type TabId,
@@ -261,7 +262,10 @@ export default function App() {
                 ))}
               </TabsList>
               {SECTIONS.map((entry) => {
-                const items = wishlistState.wishlist.sections[entry.id]
+                const items =
+                  entry.id === "both"
+                    ? withChecksLast(wishlistState.wishlist.sections.both)
+                    : wishlistState.wishlist.sections[entry.id]
                 return (
                   <TabsContent
                     key={entry.id}

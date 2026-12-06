@@ -44,6 +44,17 @@ export function sectionFromHash(hash: string): TabId | null {
 }
 
 /** Short addresses stay as written. A long address becomes a short button label. */
+/** Keeps list order, then places the checks gift at the end. */
+export function withChecksLast(items: WishlistItem[]): WishlistItem[] {
+  const rest: WishlistItem[] = []
+  const checks: WishlistItem[] = []
+  for (const item of items) {
+    if (item.id === "both-checks") checks.push(item)
+    else rest.push(item)
+  }
+  return [...rest, ...checks]
+}
+
 export function linkLabel(link: string): string {
   if (link.length <= 48) return link
   try {

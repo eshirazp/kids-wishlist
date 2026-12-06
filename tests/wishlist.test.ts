@@ -5,6 +5,7 @@ import {
   linkLabel,
   parseWishlist,
   sectionFromHash,
+  withChecksLast,
 } from "../src/lib/wishlist.ts"
 
 test("starter wishlist has the three gifts and no problems", () => {
@@ -35,6 +36,25 @@ test("starter wishlist has the three gifts and no problems", () => {
     "Furniture",
     "Violent toys or swords",
   ])
+})
+
+test("checks is always shown last and the other gifts stay in order", () => {
+  const ordered = withChecksLast([
+    { id: "both-checks", title: "Checks" },
+    { id: "both-ride-on-car", title: "Car" },
+    { id: "both-rug", title: "Rug" },
+  ])
+  assert.deepEqual(
+    ordered.map((item) => item.id),
+    ["both-ride-on-car", "both-rug", "both-checks"]
+  )
+  assert.deepEqual(
+    withChecksLast([
+      { id: "both-ride-on-car", title: "Car" },
+      { id: "both-rug", title: "Rug" },
+    ]).map((item) => item.id),
+    ["both-ride-on-car", "both-rug"]
+  )
 })
 
 test("a long link keeps the full address and shows a short label", () => {
